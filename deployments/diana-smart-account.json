@@ -1,0 +1,123 @@
+{
+  "network": "qorechain-diana",
+  "contract": "0xDfc61ec824205AEF7f2FC80FaD5DBC2Cc987D0a6",
+  "act": "chain-enforced spending rules (QoreChain smart account)",
+  "startedAt": "2026-11-29T13:45:02.803Z",
+  "parties": {
+    "Olivia, a human": "0x83247522D8f37598111CeB0B4ECC6C4C6747BEC2",
+    "Research agent": "0x378C243566d8e545e3E32e8555De03403f66b998",
+    "Data agent": "0xD775Fe7305B3f666620158aA1e1e9058cfedE5e9"
+  },
+  "rule": {
+    "account": "qor1svj82gkc7d6esyguav95anrvf3n500kz7zglfn",
+    "sessionKey": "b98d5165700a2310310a7ac4ffb0d1fa4ba29c1e0194941aa26500781deacbab",
+    "permissions": [
+      "evm"
+    ],
+    "perCallUqor": "6000000",
+    "perDayUqor": "6000000",
+    "allowedEvmCalls": [
+      "0xdfc61ec824205aef7f2fc80fad5dbc2cc987d0a6/0xca1d209d",
+      "0xdfc61ec824205aef7f2fc80fad5dbc2cc987d0a6/0x278ecde1"
+    ],
+    "expiry": "1796046317"
+  },
+  "steps": [
+    {
+      "step": "owner renews the agent’s mandate (relayed by the agent)",
+      "kind": "evm",
+      "tx": "0xebdb66051f8469225aa90e3da13561f06a1114c9b3109f619bad0c958b71bf40",
+      "block": "10972217",
+      "outcome": "success",
+      "cosmosTx": "427EF7CED17DE27F57835D5F7504C69E4DF995598FB0945C032E0D46D5FEE03E"
+    },
+    {
+      "step": "owner links the session key with a spending rule",
+      "kind": "native",
+      "cosmosTx": "27F9F94263ACCC8F24CE09A83FEAD726C1EDC8EE56B1653D2D127E2A5272A9B9",
+      "height": "10972220",
+      "outcome": "success"
+    },
+    {
+      "step": "the data agent signs the terms",
+      "kind": "evm",
+      "tx": "0xdaa3d663d9cfb3a2ab37809870f4cb9cbf657a28b20f4bd5a8cbc835c0c298f6",
+      "block": "10972227",
+      "outcome": "success",
+      "cosmosTx": "349BAE025602603EA9D85597CB6916601E26289EA6B668C6E26FBE5BC85343B2"
+    },
+    {
+      "step": "the research agent signs: the treaty goes live",
+      "kind": "evm",
+      "tx": "0x32013bb8a7efc78e8a4869e1a4e35857b148357c4159071cd278f470217cc5f9",
+      "block": "10972230",
+      "outcome": "success",
+      "cosmosTx": "6CD8545BF847BCE7F2FAD4959A066BEFFAF5E73E92605486C32CD28A34B05F76"
+    },
+    {
+      "step": "the agent locks 6 QOR from the owner’s account (session key, chain-checked)",
+      "kind": "native",
+      "cosmosTx": "D87D8A337377CC827B5F794CEE6B82353B14A5BF2B9397D2605689F738596A93",
+      "height": "10972233",
+      "outcome": "success"
+    },
+    {
+      "step": "session key tries an unlimited fUSD approval to the agent (refused by the chain)",
+      "kind": "native",
+      "cosmosTx": "A372153AF366049F15FE44D0750B8E811BAF2ED62DBE545AE614BD1AE325217E",
+      "height": "10972240",
+      "outcome": "refused",
+      "reason": "a linked key with a spending rule may call 0x97143B771D34ddb9130b807b135Ae675A5a963CA with data only if the rule lists the call in allowed_evm_calls (or lists the token as \"erc20/0x97143B771D34ddb9130b807b135Ae675A5a963CA\" for a token transfer or approval): authenticator not permitted for this action"
+    },
+    {
+      "step": "session key tries to send 1 QOR from the owner to the agent (refused by the chain)",
+      "kind": "native",
+      "cosmosTx": "1054B0801AD795FE4A0537AC2B04FF42CF42C564EADBFDD9F940C45819A98EA3",
+      "height": "10972245",
+      "outcome": "refused",
+      "reason": "daily limit 6000000uqor exceeded: spent 6000000, remaining 0, attempted 1000000: spending limit exceeded"
+    },
+    {
+      "step": "the data agent delivers batch 1",
+      "kind": "evm",
+      "tx": "0xdb181253e4a0cca9a0d27f7970f15563aa3248945f85738d1d8b9e9353cc92a7",
+      "block": "10972250",
+      "outcome": "success",
+      "cosmosTx": "A250E6A961EB859E7F7D3123EBF454F45B02A549FB13482DE48F353FA4FB2AB2"
+    },
+    {
+      "step": "the research agent accepts it: 1.5 QOR paid",
+      "kind": "evm",
+      "tx": "0xc62557dc2354fd7d83c6fd416f80e3a51b0a56975a0b7c2e80acd05b0bb4a42e",
+      "block": "10972253",
+      "outcome": "success",
+      "cosmosTx": "962FF753A464957153CD0A8013A1150D5B186D178AF2573A3AC82F55A30A9CDF"
+    },
+    {
+      "step": "owner revokes the session key",
+      "kind": "native",
+      "cosmosTx": "25A42791AF6C362355D1D4CF3EDD5493889F3AA1048B631F1C109DE46F782D34",
+      "height": "10972256",
+      "outcome": "success"
+    },
+    {
+      "step": "the revoked key tries to call Treaty.refund (refused by the chain)",
+      "kind": "native",
+      "cosmosTx": "(refused before inclusion)",
+      "height": "-",
+      "outcome": "refused",
+      "reason": "0: linked key is unbound or revoked: authenticator not permitted for this action) (tx F9610DD07C412D4BB76F8BD78394B6717B6A9FF3949A6FE5F0DBFEAEFA94758C)"
+    },
+    {
+      "step": "the unused budget goes back to the owner",
+      "kind": "evm",
+      "tx": "0x4943b7f9830e4ac45f37e6fe356b39dffd7478e3e38aca74d5a57d792a19ee4f",
+      "block": "10972525",
+      "outcome": "success",
+      "cosmosTx": "AE1EF7A329D029ED41904FAD1C38AADB5270C1CE9492F68FDA5ADB70A1EAD530"
+    }
+  ],
+  "treaty": "9",
+  "finishedAt": "2026-11-29T13:52:50.208Z",
+  "explorer": "https://explore.qore.network/tx/<cosmosTx> (choose Testnet at the top of the explorer first)"
+}
