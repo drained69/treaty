@@ -1,9 +1,9 @@
 import {
   BaseError, ContractFunctionRevertedError, createPublicClient, createWalletClient, custom, decodeAbiParameters,
-  decodeEventLog, defineChain, formatEther, getAddress, hexToBytes, hexToString, http, isAddress, parseEther, toFunctionSelector, zeroAddress,
+  decodeEventLog, defineChain, formatEther, getAddress, hexToBytes, hexToString, http, isAddress, keccak256, parseEther, toFunctionSelector, zeroAddress,
 } from 'viem';
 import { bech32 } from '@scure/base';
-import artifact from '../artifacts/Treaty.json';
+import artifact from '../artifacts/Treaty.web.json';
 import {
   DeliveryStatus, Kind, MAX_PARTIES, MAX_REVIEW, MAX_UNITS, MIN_REVIEW, Status, WEI_PER_UQOR, agreementCommitment, budgetOf,
   deliveryCommitment, deliveryNote, isService, parseSignedRequest, paymentCommitment, paymentNote, splitAmounts, termsHash,
@@ -159,7 +159,7 @@ export async function switchToDiana(provider) {
 async function assertDeployment() {
   if (!address) throw new Error('Configure the Diana deployment to use live payments.');
   deploymentCheck ??= Promise.all([client.getChainId(), client.getCode({ address })]).then(([chainId, code]) => {
-    if (chainId !== chain.id || code?.toLowerCase() !== artifact.runtime.toLowerCase()) {
+    if (chainId !== chain.id || !code || keccak256(code) !== artifact.runtimeHash) {
       throw new Error('Diana did not return the expected Treaty contract code.');
     }
   }).catch((error) => {
