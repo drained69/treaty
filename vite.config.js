@@ -20,5 +20,18 @@ export default defineConfig(({ mode }) => {
   }
   return {
     plugins: [{ name: 'diana-native-reads', configureServer: nativeRoutes, configurePreviewServer: nativeRoutes }],
+    build: {
+      // Browsers from the last few years: no transpiling down, smaller output.
+      target: 'es2022',
+      rollupOptions: {
+        output: {
+          // viem and its crypto dependencies change far less often than the app: a separate,
+          // long-cached file, so returning visitors download only the app after an update.
+          manualChunks(id) {
+            if (/node_modules\/(viem|ox|abitype|@noble|@scure)\//.test(id)) return 'vendor';
+          },
+        },
+      },
+    },
   };
 });
