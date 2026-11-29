@@ -276,7 +276,7 @@ details p { margin-top: 10px; color: var(--ink-2); line-height: 1.65; max-width:
 .event.refused .dot { background: var(--bad-bg); color: var(--bad); }
 .event.neutral .dot { background: var(--sunk); color: var(--ink-2); }
 .event h3 { font-family: var(--body); font-size: 1rem; font-weight: 600; }
-.event p { margin-top: 3px; color: var(--ink-2); font-size: .92rem; line-height: 1.55; }
+.event p { margin-top: 3px; color: var(--ink-2); font-size: .92rem; line-height: 1.55; overflow-wrap: anywhere; }
 .event .meta { font-family: var(--mono); font-size: .68rem; color: var(--muted); text-align: right; white-space: nowrap; line-height: 1.7; }
 .event .meta a { color: var(--accent); text-decoration: none; }
 .event .meta a:hover { text-decoration: underline; }
